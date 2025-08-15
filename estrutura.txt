@@ -1,0 +1,80 @@
+Estrutura de Diretórios (Maven)
+Imagine que o nome do seu projeto é board-de-tarefas. A estrutura ficaria assim:
+
+board-de-tarefas/
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/
+│   │   │       └── tasks/
+│   │   │           ├── dao/
+│   │   │           ├── dto/
+│   │   │           ├── model/
+│   │   │           ├── service/
+│   │   │           └── ui/
+│   │   └── resources/
+│   │       └── application.properties (ou outro arquivo de configuração)
+│   └── test/
+│       └── java/
+│           └── com/
+│               └── tasks/
+│                   ├── dao/
+│                   ├── service/
+│                   └── ui/
+├── .gitignore
+├── pom.xml (se estiver usando Maven)
+└── README.md
+Detalhamento das Pastas e Arquivos
+src/main/java/: Este é o diretório principal para o código-fonte da sua aplicação.
+
+com/tasks/: Este é o pacote raiz do seu projeto. A convenção de nomeclatura de pacotes em Java é usar o nome de domínio da sua empresa ou projeto de forma reversa (ex: com.google.tasks).
+
+dao/ (Data Access Object)
+
+Função: Camada responsável por toda a interação com a fonte de dados (banco de dados, arquivos, ou, no nosso caso, uma lista em memória).
+
+Arquivos aqui:
+
+TarefaDAO.java
+
+ITarefaDAO.java (Opcional, mas uma boa prática)
+
+dto/ (Data Transfer Object)
+
+Função: Objetos que transportam dados entre as camadas, evitando expor a entidade completa.
+
+Arquivos aqui:
+
+TarefaDTO.java
+
+model/ (ou entity/)
+
+Função: Contém as classes que representam os objetos de negócio. São a representação da tabela do banco de dados (neste caso, nossa lista).
+
+Arquivos aqui:
+
+Tarefa.java
+
+service/
+
+Função: Camada que contém a lógica de negócio da aplicação. Ela orquestra a comunicação entre a UI e o DAO.
+
+Arquivos aqui:
+
+TarefaService.java
+
+ITarefaService.java (Opcional)
+
+ui/ (User Interface ou controller/)
+
+Função: A "fachada" da aplicação. É a camada que interage diretamente com o usuário (via linha de comando, interface gráfica, etc.).
+
+Arquivos aqui:
+
+Main.java
+
+TarefaController.java (Opcional, para organizar a lógica de UI)
+
+src/test/java/: Diretório para o código dos testes unitários e de integração. É uma boa prática ter testes para cada camada.
+
+pom.xml (ou build.gradle): Arquivo de configuração para o gerenciador de dependências e build do projeto (Maven ou Gradle).
